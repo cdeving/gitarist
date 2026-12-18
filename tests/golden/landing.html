@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head><base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fixture</title>
+<script>(function(){var t;try{t=localStorage.getItem("gt-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230b6bcb'/%3E%3Cg fill='none' stroke='white' stroke-width='1.4'%3E%3Ccircle cx='5' cy='4' r='1.8'/%3E%3Ccircle cx='5' cy='12' r='1.8'/%3E%3Ccircle cx='11' cy='8' r='1.8'/%3E%3Cpath d='M5 5.8v4.4M6.8 11.2q3.2-.4 3.4-1.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/highlight-light.min.css">
+<link rel="stylesheet" href="assets/highlight-dark.min.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+<symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<aside class="sidebar" id="sidebar" tabindex="-1">
+<div class="sidebar-head">
+<a class="site-name" href="index.html">Golden Site</a>
+<button class="icon-btn drawer-close" id="drawer-close" type="button">close</button>
+</div>
+<div class="clone-block">
+<label for="clone-url">clone</label>
+<div class="clone-row">
+<code class="clone-cmd" id="clone-url" data-repo="fixture">git clone &lt;this-site&gt;/fixture.git</code>
+<button class="copy-btn" id="clone-copy" type="button" title="Copy clone command">⧉</button>
+</div>
+</div>
+<div class="ref-pick">
+<label for="ref-select">branch / tag</label>
+<div class="select-wrap">
+<label class="sr-only" for="ref-select">Switch branch or tag</label>
+<select id="ref-select">
+<option value="fixture/feature/">feature</option>
+<option value="fixture/main/" selected>main</option>
+<option value="fixture/latest/">latest</option>
+<option value="fixture/v1.0/">v1.0</option>
+</select>
+<svg class="icon select-caret" aria-hidden="true"><use href="#i-chevron"></use></svg>
+</div>
+</div>
+<nav class="tree" aria-label="File tree">
+<ul>
+<li class="tree-li" data-depth="0" style="--d:0"><button class="tw" type="button" data-kids aria-expanded="true" aria-label="Toggle folder"></button><a class="tree-row" href="fixture/main/src/code/"><svg class="tic" aria-hidden="true"><use href="#i-folder"></use></svg><span class="tname">code/</span></a></li>
+<li class="tree-li" data-depth="1" style="--d:1"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/code/main.c.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">main.c</span></a></li>
+<li class="tree-li" data-depth="0" style="--d:0"><button class="tw" type="button" data-kids aria-expanded="true" aria-label="Toggle folder"></button><a class="tree-row" href="fixture/main/src/dir/"><svg class="tic" aria-hidden="true"><use href="#i-folder"></use></svg><span class="tname">dir/</span></a></li>
+<li class="tree-li" data-depth="1" style="--d:1"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/dir/README.md.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">README.md</span></a></li>
+<li class="tree-li" data-depth="1" style="--d:1"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/dir/b.txt.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">b.txt</span></a></li>
+<li class="tree-li" data-depth="0" style="--d:0"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/a.txt.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">a.txt</span></a></li>
+<li class="tree-li" data-depth="0" style="--d:0"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/bin.dat.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">bin.dat</span></a></li>
+<li class="tree-li" data-depth="0" style="--d:0"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/link.txt.html"><svg class="tic" aria-hidden="true"><use href="#i-link"></use></svg><span class="tname">link.txt</span></a></li>
+<li class="tree-li" data-depth="0" style="--d:0"><span class="tw sp" aria-hidden="true"></span><a class="tree-row" href="fixture/main/src/readme.md.html"><svg class="tic" aria-hidden="true"><use href="#i-file"></use></svg><span class="tname">readme.md</span></a></li>
+</ul>
+</nav>
+<nav class="side-nav" aria-label="Repository views">
+<a class="side-link active" href="fixture/" aria-current="page">Files</a>
+<a class="side-link" href="fixture/main/commits.html">Commits</a>
+<a class="side-link" href="fixture/refs.html">Branches &amp; tags</a>
+</nav>
+</aside>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="main">
+<header class="topbar">
+<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="index.html">Golden Site</a></li>
+<li><h1>fixture</h1></li>
+</ol>
+</nav>
+<span class="spacer"></span>
+<button class="icon-btn" id="theme-toggle" type="button">◐ theme</button>
+</header>
+<main id="main" class="content">
+
+
+<p class="overview-latest">
+<svg class="icon" aria-hidden="true"><use href="#i-commit"></use></svg>
+<a class="latest-subject" href="fixture/main/commits.html">second commit</a>
+<span class="latest-meta"><code class="sha">598eee1</code> &middot; Testy &middot; 2024-01-02 &middot; 2 commits on main</span>
+</p>
+
+
+<section class="panel" aria-label="Files">
+<div class="panel-head">
+<h2>Files</h2>
+
+</div>
+<ul class="file-list">
+<li class="file-row is-dir"><svg class="icon row-icon" aria-hidden="true"><use href="#i-folder"></use></svg><a class="row-name" href="fixture/main/src/code/">code/</a><span class="row-meta"></span></li>
+<li class="file-row is-dir"><svg class="icon row-icon" aria-hidden="true"><use href="#i-folder"></use></svg><a class="row-name" href="fixture/main/src/dir/">dir/</a><span class="row-meta"></span></li>
+<li class="file-row"><svg class="icon row-icon" aria-hidden="true"><use href="#i-file"></use></svg><a class="row-name" href="fixture/main/src/a.txt.html">a.txt</a><span class="row-meta">9 B</span></li>
+<li class="file-row"><svg class="icon row-icon" aria-hidden="true"><use href="#i-file"></use></svg><a class="row-name" href="fixture/main/src/bin.dat.html">bin.dat</a><span class="row-meta">7 B</span></li>
+<li class="file-row"><svg class="icon row-icon" aria-hidden="true"><use href="#i-file"></use></svg><a class="row-name" href="fixture/main/src/link.txt.html">link.txt</a><span class="row-meta">link</span></li>
+<li class="file-row"><svg class="icon row-icon" aria-hidden="true"><use href="#i-file"></use></svg><a class="row-name" href="fixture/main/src/readme.md.html">readme.md</a><span class="row-meta">30 B</span></li>
+
+</ul>
+</section>
+
+<section class="panel" aria-label="README">
+<div class="panel-head"><h2>readme.md</h2></div>
+<div class="readme markdown-body"></div>
+<script type="text/plain" id="readme-src"># Fixture
+
+Some **markdown**.
+</script>
+</section>
+
+</main>
+</div>
+</div>
+<script src="assets/markdown-it.min.js" defer></script>
+<script src="assets/highlight.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+

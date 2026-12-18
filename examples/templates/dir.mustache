@@ -1,0 +1,33 @@
+<!-- Copy to <webroot>/.gitarist/templates/dir.mustache to make directory pages
+     (the repo home included) read first, list second.
+
+     Shell contract: the head and bar partials (the first two lines below)
+     open the app shell — sidebar and top bar — and the tail partial closes
+     the page. This template supplies the <main class="content"> region and
+     then closes .main and .app with two </div> tags, exactly like the
+     built-in templates. Do not write partial references inside comments:
+     the engine expands them anywhere they appear. -->
+{{> head}}
+{{> bar}}
+<main id="main" class="content">
+{{#has_readme}}
+<section class="panel" aria-label="README">
+<div class="panel-head"><h2>{{readme_name}}</h2></div>
+<div class="readme markdown-body"></div>
+<script type="text/plain" id="readme-src">{{{readme_src}}}</script>
+</section>
+{{/has_readme}}
+<section class="panel" aria-label="Files">
+<div class="panel-head">
+<h2>Files</h2>
+{{#truncated}}<span class="badge badge-warn" title="only the first files are published">truncated at {{cap}} files</span>{{/truncated}}
+</div>
+<ul class="file-list">
+{{#entries}}<li class="file-row{{#is_dir}} is-dir{{/is_dir}}"><svg class="icon row-icon" aria-hidden="true"><use href="#{{#is_dir}}i-folder{{/is_dir}}{{^is_dir}}i-file{{/is_dir}}"></use></svg>{{#link}}<a class="row-name" href="{{link}}">{{name}}</a>{{/link}}{{^link}}<span class="row-name">{{name}}</span>{{/link}}{{#hidden}}<span class="badge badge-warn" title="hidden by file cap">&dagger;</span>{{/hidden}}<span class="row-meta">{{size}}</span></li>
+{{/entries}}
+</ul>
+</section>
+</main>
+</div>
+</div>
+{{> tail}}
