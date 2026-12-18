@@ -120,7 +120,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
 }
 .sidebar-head {
-  height: 3.25rem; padding: 0 1rem;
+  height: 3.25rem; padding: 0 1rem; flex: none;
   display: flex; align-items: center;
   border-bottom: 1px solid var(--border);
 }
@@ -128,7 +128,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .site-name:hover { color: var(--accent); background: none; text-decoration: none; }
 
 /* clone strip */
-.clone-block { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.clone-block { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); flex: none; }
 .clone-block label { display: block; font-size: 11px; color: var(--sidebar-dim); margin-bottom: 0.3rem; }
 .clone-row { display: flex; gap: 0.4rem; align-items: stretch; }
 .clone-cmd {
@@ -148,7 +148,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .copy-btn:hover { color: var(--sidebar-strong); border-color: var(--sidebar-dim); }
 
 /* ref switcher */
-.ref-pick { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.ref-pick { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); flex: none; }
 .ref-pick label { display: block; font-size: 11px; color: var(--sidebar-dim); margin-bottom: 0.3rem; }
 .select-wrap { position: relative; display: block; }
 .select-wrap select {
@@ -162,8 +162,10 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   pointer-events: none; color: var(--sidebar-dim); width: 0.8rem; height: 0.8rem;
 }
 
-/* file tree (flat list, indentation via --d) */
-.tree { padding: 0.6rem 0.5rem; flex: 1; }
+/* file tree (flat list, indentation via --d); flex: 1 0 auto so it fills the
+   leftover space on short trees but never shrinks below its content on long
+   ones — the sidebar then scrolls instead of squashing the blocks above */
+.tree { padding: 0.6rem 0.5rem; flex: 1 0 auto; }
 .tree ul { list-style: none; margin: 0; padding: 0; }
 .tree-li {
   display: flex; align-items: center; gap: 0.15rem;
@@ -193,7 +195,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .tree-li .tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* view nav */
-.side-nav { border-top: 1px solid var(--border); padding: 0.6rem 0.5rem 0.9rem; }
+.side-nav { border-top: 1px solid var(--border); padding: 0.6rem 0.5rem 0.9rem; flex: none; }
 .side-link {
   display: block; padding: 0.35rem 0.55rem; border-radius: 7px;
   color: var(--sidebar-dim); font-size: 13px; text-decoration: none;
