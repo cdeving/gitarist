@@ -79,11 +79,12 @@ inline const std::string& app_js() {
         var d = parseInt(lis[i].getAttribute("data-depth"), 10) || 0;
         if (hiddenBelow >= 0 && d <= hiddenBelow) hiddenBelow = -1;
         lis[i].hidden = hiddenBelow >= 0;
-        if (d > 0 && lis[i].classList.contains("closed") && d > hiddenBelow) {
+        if (lis[i].classList.contains("closed") && d > hiddenBelow) {
           hiddenBelow = d;
         }
       }
     }
+    refreshTree();  // apply the server-rendered initial collapse state
     on(tree, "click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest("button[data-kids]") : null;
       if (!btn) return;
@@ -152,17 +153,11 @@ inline const std::string& app_js() {
     }
     copyBtn.addEventListener("click", function () {
       var text = clone.textContent;
-      function done(ok) {
-        copyBtn.textContent = ok ? "Copied" : "Copy failed";
-        setTimeout(function () { copyBtn.textContent = "⧉"; }, 1600);
-      }
+      // no on-click label change — the button stays a button
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          function () { done(true); },
-          function () { done(legacyCopy()); }
-        );
+        navigator.clipboard.writeText(text).catch(function () { legacyCopy(); });
       } else {
-        done(legacyCopy());
+        legacyCopy();
       }
     });
   }

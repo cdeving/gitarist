@@ -170,6 +170,8 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   padding-left: calc(0.1rem + var(--d, 0) * 0.85rem);
   border-radius: 7px;
 }
+/* the UA [hidden] rule loses to the display:flex above; restate it */
+.tree li[hidden] { display: none; }
 .tree-li:hover { background: var(--sidebar-active); }
 .tw {
   width: 1.1rem; height: 1.4rem; flex: none; padding: 0;
@@ -178,6 +180,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .tw::after { content: "▾"; display: inline-block; font-size: 10px; transition: transform 120ms ease; }
 .tree-li.closed .tw::after { transform: rotate(-90deg); }
 .tw.sp { cursor: default; }
+.tw.sp::after { content: none; }  /* files get no caret, only folders do */
 .tree-row {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.45rem;
   padding: 0.28rem 0.4rem; border-radius: 7px;
