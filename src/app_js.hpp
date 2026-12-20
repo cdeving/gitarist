@@ -203,6 +203,10 @@ inline const std::string& app_js() {
 
     codeEl.innerHTML = out.join("");
     codeEl.classList.add("code-ln");
+    // Size the number gutter to the widest line number (e.g. 4ch for 1000+).
+    var nLines = (out.join("").match(/<span class="ln">/g) || []).length;
+    codeEl.style.setProperty("--ln-w",
+        nLines.toString().length + "ch");
   }
   document.querySelectorAll("pre code").forEach(function (el) {
     try { lineNumberize(el); } catch (e) { /* ignore */ }

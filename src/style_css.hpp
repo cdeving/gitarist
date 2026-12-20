@@ -307,7 +307,7 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* README */
-.readme { padding: 1.25rem 1.5rem; max-width: 72ch; }
+.readme { padding: 1.25rem 1.5rem; max-width: 100%; }
 .readme h1 { font-size: 1.35rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
 .readme h2 { font-size: 1.05rem; margin: 1.6em 0 0.5em; }
 .readme p, .readme ul, .readme ol { margin: 0 0 0.9em; }
@@ -333,7 +333,7 @@ code.code-ln .ln { display: block; padding: 0 1rem; white-space: pre; }
 code.code-ln .ln:hover { background: var(--surface-2); }
 code.code-ln .ln::before {
   counter-increment: ln; content: counter(ln);
-  display: inline-block; width: 2.2ch; margin-right: 1.2ch;
+  display: inline-block; width: var(--ln-w, 2.2ch); margin-right: 1.2ch;
   text-align: right; color: var(--text-2); opacity: 0.6;
   user-select: none;
 }
